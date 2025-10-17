@@ -3,6 +3,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { z } from 'zod';
+import cors from "cors";
 
 const server = new McpServer({
   name: 'prompt-server',
@@ -46,6 +47,9 @@ server.registerPrompt(
 
 const app = express();
 app.use(express.json());
+
+// Allow all origins (for public APIs or development)
+app.use(cors());
 
 const transport = new StreamableHTTPServerTransport({
   sessionIdGenerator: undefined, // Set to undefined for stateless servers, or provide a function for session management
